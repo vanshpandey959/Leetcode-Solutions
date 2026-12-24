@@ -1,11 +1,19 @@
 class Solution {
 public:
-    void dfs(int node, vector<vector<int>>& adjLs, vector<int>& vis) {
+    void bfs(int node, vector<vector<int>>& adjLs, vector<int>& vis) {
         vis[node] = 1;
+        queue<int> q;
+        q.push(node);
 
-        for(auto it: adjLs[node]) {
-            if(!vis[it]) {
-                dfs(it, adjLs, vis);
+        while(!q.empty()) {
+            int u = q.front();
+            q.pop();
+
+            for(auto it: adjLs[u]) {
+                if(!vis[it]) {
+                    vis[it] = 1;
+                    q.push(it);
+                }
             }
         }
     }
@@ -29,7 +37,7 @@ public:
         for(int i=0;i<n;i++) {
             if(!vis[i]) {
                 cnt++;
-                dfs(i, adjLs, vis);
+                bfs(i, adjLs, vis);
             }
         }
 
