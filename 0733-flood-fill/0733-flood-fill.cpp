@@ -1,36 +1,22 @@
 class Solution {
 public:
-    void bfs(int row, int col, vector<vector<int>>& image, vector<vector<int>>& vis, int color, int startColor) {
-        int n = image.size();
-        int m = image[0].size();
-        vis[row][col] = 1;
-        image[row][col] = color;
+    void dfs(int row, int col, vector<vector<int>>& grid, vector<vector<int>>& vis, int color, int startColor) {
+        int n = grid.size();
+        int m = grid[0].size();
 
-        queue<pair<int, int>> q;
-        q.push({row, col});
-
-        while(!q.empty()) {
-            int row = q.front().first;
-            int col = q.front().second;
-            q.pop();
-
-            for(int delRow = -1; delRow <= 1; delRow++) {
-                for(int delCol = -1; delCol <= 1; delCol++) {
-                    if(delRow == delCol || (delRow==-1 && delCol==1) || (delRow==1 && delCol==-1)) continue;
-                    int nrow = row + delRow;
-                    int ncol = col + delCol;
-
-                    if(nrow >= 0 && nrow < n && ncol >= 0 && ncol < m &&
-                        !vis[nrow][ncol] && image[nrow][ncol] == startColor) {
-                            vis[nrow][ncol] = 1;
-                            image[nrow][ncol] = color;
-                            q.push({nrow, ncol});
-                        }
-                }
-            }
+        if(row < 0 || row >= n || col < 0 || col >= m || vis[row][col] || grid[row][col] != startColor) {
+            return;
         }
-            
+
+        vis[row][col] = 1;
+        grid[row][col] = color;
+
+        dfs(row-1, col, grid, vis, color, startColor);
+        dfs(row, col+1, grid, vis, color, startColor);
+        dfs(row+1, col, grid, vis, color, startColor);
+        dfs(row, col-1, grid, vis, color, startColor);
     }
+
     vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {
         int n = image.size();
         int m = image[0].size();
@@ -38,7 +24,7 @@ public:
         if(image[sr][sc] == color) return image;
         vector<vector<int>> vis(n, vector<int>(m,0));
         int startColor = image[sr][sc];
-        bfs(sr, sc, image, vis, color, startColor);
+        dfs(sr, sc, image, vis, color, startColor);
 
         return image;
     }
