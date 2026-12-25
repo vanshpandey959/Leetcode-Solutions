@@ -3,17 +3,22 @@ public:
     void dfs(int row, int col, vector<vector<char>>& grid, vector<vector<int>>& vis) {
         int n = grid.size();
         int m = grid[0].size();
-
-        if(row < 0 || row >= n || col < 0 || col >= m || vis[row][col] || grid[row][col] != '1') {
-            return;
-        }
-
         vis[row][col] = 1;
 
-        dfs(row-1, col, grid, vis);
-        dfs(row, col+1, grid, vis);
-        dfs(row+1, col, grid, vis);
-        dfs(row, col-1, grid, vis);
+            for(int delRow = -1; delRow <= 1; delRow++) {
+                for(int delCol = -1; delCol <= 1; delCol++) {
+                    if(delRow == delCol || (delRow==-1 && delCol==1) || (delRow==1 && delCol==-1)) continue;
+                    int nrow = row + delRow;
+                    int ncol = col + delCol;
+
+                    if(nrow >= 0 && nrow < n && ncol >= 0 && ncol < m &&
+                        !vis[nrow][ncol] && grid[nrow][ncol] == '1') {
+                            vis[nrow][ncol] = 1;
+                            dfs(nrow, ncol, grid, vis);
+                        }
+                }
+            }
+            
     }
     int numIslands(vector<vector<char>>& grid) {
         int n = grid.size();
