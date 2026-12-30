@@ -420,6 +420,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0301-remove-invalid-parentheses](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0301-remove-invalid-parentheses) |
 | [0547-number-of-provinces](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0547-number-of-provinces) |
 | [0733-flood-fill](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0733-flood-fill) |
+| [0802-find-eventual-safe-states](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0802-find-eventual-safe-states) |
 | [0994-rotting-oranges](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0994-rotting-oranges) |
 | [1254-number-of-closed-islands](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/1254-number-of-closed-islands) |
 ## Tree
@@ -451,12 +452,14 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0200-number-of-islands](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0200-number-of-islands) |
 | [0547-number-of-provinces](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0547-number-of-provinces) |
 | [0733-flood-fill](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0733-flood-fill) |
+| [0802-find-eventual-safe-states](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0802-find-eventual-safe-states) |
 | [1254-number-of-closed-islands](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/1254-number-of-closed-islands) |
 | [3841-palindromic-path-queries-in-a-tree](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/3841-palindromic-path-queries-in-a-tree) |
 ## Graph Theory
 |  |
 | ------- |
 | [0547-number-of-provinces](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0547-number-of-provinces) |
+| [0802-find-eventual-safe-states](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0802-find-eventual-safe-states) |
 | [3970-shortest-path-with-at-most-k-consecutive-identical-characters](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/3970-shortest-path-with-at-most-k-consecutive-identical-characters) |
 ## Shortest Path
 |  |
@@ -466,4 +469,16 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0051-n-queens](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0051-n-queens) |
+## Topological Sort
+|  |
+| ------- |
+| [0802-find-eventual-safe-states](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0802-find-eventual-safe-states) |
+## Kosaraju's Algorithm
+|  |
+| ------- |
+| [0802-find-eventual-safe-states](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0802-find-eventual-safe-states) |
+## Tarjan's SCC Algorithm
+|  |
+| ------- |
+| [0802-find-eventual-safe-states](https://github.com/vanshpandey959/Leetcode-Solutions/tree/master/0802-find-eventual-safe-states) |
 <!---LeetCode Topics End-->
