@@ -4,33 +4,25 @@ public:
     // In simple terms - A vertex 0 belonging to Set A will have its adjacent node (lets say 1 and 2) to be in Set B and so on.
     // If there is a odd cycle in graph , one of pairs of adjacent nodes will be arriving in same set making them Non - bipartite
 
-    bool bipartite(int node, vector<vector<int>>& graph, vector<int>& sett) {
-        queue<int> q;
-        q.push(node);
-        sett[node] = 0;
+    bool bipartite(int node, vector<vector<int>>& graph, vector<int>& sett, int set) {
+        sett[node] = set;
 
-        while(!q.empty()) {
-            int node = q.front();
-            q.pop();
-
-            for(auto it: graph[node]) {
-                if(sett[it] == -1) {
-                    sett[it] = !sett[node];
-                    q.push(it);
-                } else if(sett[it] == sett[node]) {
-                    return false;
-                }
+        for(auto it: graph[node]) {
+            if(sett[it] == -1) {
+                if(bipartite(it, graph, sett, !set) == false) return false;
+            } else if(sett[it] == sett[node]) {
+                return false;
             }
         }
-
         return true;
     }
     bool isBipartite(vector<vector<int>>& graph) {
         int n = graph.size();
-        vector<int> sett(n , -1);
+        int set = 0;
+        vector<int> sett(n, -1);
         for(int i=0;i<n;i++) {
             if(sett[i] == -1) {
-                if(bipartite(i, graph, sett) == false) return false;
+                if(bipartite(i, graph, sett, set) == false) return false;
             }
         }
 
